@@ -106,6 +106,24 @@ table Results
 		displayFolder: Home advantage
 		lineageTag: 1526bcd7-0366-5701-bc77-e589d3ba2259
 
+	/// Home advantage in 2016/17 to 2018/19, with full stadiums.
+	measure 'Advantage Before 2019/20' = CALCULATE([Home Advantage], REMOVEFILTERS(Seasons), Seasons[Period Order] = 1)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Home advantage
+		lineageTag: 031ff5f3-0ca1-591a-be0a-a92686e2df0b
+
+	/// Home advantage in 2020/21, when stadiums were mostly empty.
+	measure 'Advantage 2020/21' = CALCULATE([Home Advantage], REMOVEFILTERS(Seasons), Seasons[Period Order] = 3)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Home advantage
+		lineageTag: 46118132-565e-5409-9fe1-b8c6c6c16b66
+
+	/// Home advantage since fans came back.
+	measure 'Advantage Since 2021/22' = CALCULATE([Home Advantage], REMOVEFILTERS(Seasons), Seasons[Period Order] = 4)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Home advantage
+		lineageTag: c208f680-c350-50f5-8dfc-79715636246b
+
 	/// Fouls per match by home teams.
 	measure 'Home Fouls' = CALCULATE(AVERAGE(Results[Fouls]), Results[Venue] = "Home")
 		formatString: 0.00

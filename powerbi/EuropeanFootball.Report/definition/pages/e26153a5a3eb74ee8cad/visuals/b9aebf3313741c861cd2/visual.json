@@ -3,9 +3,9 @@
   "name": "b9aebf3313741c861cd2",
   "position": {
     "x": 20,
-    "y": 10,
+    "y": 8,
     "z": 0,
-    "height": 76,
+    "height": 80,
     "width": 860,
     "tabOrder": 0
   },
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "League table and team style",
+                    "value": "LEAGUE TABLE",
                     "textStyle": {
-                      "fontSize": "20pt",
-                      "color": "#252423",
+                      "fontSize": "22pt",
+                      "color": "#FFFFFF",
                       "fontWeight": "bold"
                     }
                   }
@@ -34,7 +34,7 @@
                     "value": "Points won on the pitch. Official point deductions are not included.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#605E5C"
+                      "color": "#B4C2EE"
                     }
                   }
                 ]
@@ -46,6 +46,19 @@
     },
     "visualContainerObjects": {
       "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
         {
           "properties": {
             "show": {

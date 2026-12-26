@@ -2,18 +2,18 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "d258707a91978d14a002",
   "position": {
-    "x": 20,
-    "y": 400,
+    "x": 806,
+    "y": 208,
     "z": 4000,
-    "height": 304,
-    "width": 400,
+    "height": 286,
+    "width": 454,
     "tabOrder": 4000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "tableEx",
     "query": {
       "queryState": {
-        "Category": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -27,27 +27,7 @@
                 }
               },
               "queryRef": "Seasons.Season",
-              "nativeQueryRef": "Season",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Results"
-                    }
-                  },
-                  "Property": "Home Fouls"
-                }
-              },
-              "queryRef": "Results.Home Fouls",
-              "nativeQueryRef": "Home Fouls",
-              "displayName": "Home"
+              "nativeQueryRef": "Season"
             },
             {
               "field": {
@@ -57,12 +37,42 @@
                       "Entity": "Results"
                     }
                   },
-                  "Property": "Away Fouls"
+                  "Property": "Home Win %"
                 }
               },
-              "queryRef": "Results.Away Fouls",
-              "nativeQueryRef": "Away Fouls",
-              "displayName": "Away"
+              "queryRef": "Results.Home Win %",
+              "nativeQueryRef": "Home Win %",
+              "displayName": "Home win %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Home Advantage"
+                }
+              },
+              "queryRef": "Results.Home Advantage",
+              "nativeQueryRef": "Home Advantage",
+              "displayName": "Advantage"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Home Advantage Change"
+                }
+              },
+              "queryRef": "Results.Home Advantage Change",
+              "nativeQueryRef": "Home Advantage Change",
+              "displayName": "Change"
             }
           ]
         }
@@ -85,6 +95,79 @@
         ]
       }
     },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "dataBars": {
+              "positiveColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#2456D6'"
+                      }
+                    }
+                  }
+                }
+              },
+              "negativeColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#A6358F'"
+                      }
+                    }
+                  }
+                }
+              },
+              "axisColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#B4C2EE'"
+                      }
+                    }
+                  }
+                }
+              },
+              "reverseDirection": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "hideText": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Results.Home Advantage"
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -99,7 +182,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Fouls per match'"
+                  "Value": "'Season by season'"
                 }
               }
             }

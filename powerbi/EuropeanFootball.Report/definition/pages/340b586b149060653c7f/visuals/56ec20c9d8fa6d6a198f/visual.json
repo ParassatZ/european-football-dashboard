@@ -3,10 +3,10 @@
   "name": "56ec20c9d8fa6d6a198f",
   "position": {
     "x": 20,
-    "y": 474,
+    "y": 468,
     "z": 6000,
-    "height": 230,
-    "width": 610,
+    "height": 236,
+    "width": 612,
     "tabOrder": 6000
   },
   "visual": {
@@ -70,6 +70,19 @@
       }
     },
     "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {

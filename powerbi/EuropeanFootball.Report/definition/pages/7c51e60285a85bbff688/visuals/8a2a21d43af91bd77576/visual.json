@@ -2,18 +2,18 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "8a2a21d43af91bd77576",
   "position": {
-    "x": 800,
-    "y": 96,
+    "x": 20,
+    "y": 208,
     "z": 3000,
-    "height": 290,
-    "width": 460,
+    "height": 286,
+    "width": 770,
     "tabOrder": 3000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
@@ -27,7 +27,27 @@
                 }
               },
               "queryRef": "Seasons.Season",
-              "nativeQueryRef": "Season"
+              "nativeQueryRef": "Season",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Home Points per Match"
+                }
+              },
+              "queryRef": "Results.Home Points per Match",
+              "nativeQueryRef": "Home Points per Match",
+              "displayName": "Home"
             },
             {
               "field": {
@@ -37,41 +57,12 @@
                       "Entity": "Results"
                     }
                   },
-                  "Property": "Home Win %"
+                  "Property": "Away Points per Match"
                 }
               },
-              "queryRef": "Results.Home Win %",
-              "nativeQueryRef": "Home Win %"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Results"
-                    }
-                  },
-                  "Property": "Home Advantage"
-                }
-              },
-              "queryRef": "Results.Home Advantage",
-              "nativeQueryRef": "Home Advantage",
-              "displayName": "Advantage"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Results"
-                    }
-                  },
-                  "Property": "Home Advantage Change"
-                }
-              },
-              "queryRef": "Results.Home Advantage Change",
-              "nativeQueryRef": "Home Advantage Change",
-              "displayName": "Change"
+              "queryRef": "Results.Away Points per Match",
+              "nativeQueryRef": "Away Points per Match",
+              "displayName": "Away"
             }
           ]
         }
@@ -94,6 +85,34 @@
         ]
       }
     },
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -108,7 +127,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Home advantage by season'"
+                  "Value": "'Points per match'"
                 }
               }
             }

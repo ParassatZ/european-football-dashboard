@@ -22,7 +22,7 @@ These are averages, not proof of cause. The 2020/21 season also had a compressed
 | Page | What it answers |
 | --- | --- |
 | Overview | How many goals and home wins, by season and league? |
-| Home advantage | How did results, fouls and cards change when fans left and returned? |
+| Home advantage | How did home advantage, results, fouls and cards change when fans left and returned? |
 | Teams | League table, home and away form, shot conversion |
 
 ## Data model
@@ -35,7 +35,7 @@ Teams (161)  1 ──── * Results (35,874) * ──── 1  Seasons (10)
 
 `Results` has **two rows per match**, one for each team. Points, goals and cards then need one simple measure instead of separate home and away formulas. The price is that matches must be counted with `DISTINCTCOUNT`.
 
-There are 23 DAX measures, for example:
+There are 26 DAX measures, for example:
 
 ```dax
 Home Advantage = [Home Points per Match] - [Away Points per Match]

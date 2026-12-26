@@ -5,7 +5,7 @@
     "x": 20,
     "y": 96,
     "z": 3000,
-    "height": 120,
+    "height": 108,
     "width": 1240,
     "tabOrder": 3000
   },
@@ -74,6 +74,24 @@
           ]
         }
       }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }

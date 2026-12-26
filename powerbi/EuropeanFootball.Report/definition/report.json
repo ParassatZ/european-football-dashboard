@@ -40,6 +40,11 @@
           "name": "Football.json",
           "path": "Football.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "NightPitch.png",
+          "path": "NightPitch.png",
+          "type": "Image"
         }
       ]
     }

@@ -2,36 +2,18 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "df26e77f523afbfc7032",
   "position": {
-    "x": 860,
-    "y": 400,
+    "x": 413,
+    "y": 506,
     "z": 6000,
-    "height": 304,
-    "width": 400,
+    "height": 198,
+    "width": 377,
     "tabOrder": 6000
   },
   "visual": {
-    "visualType": "pivotTable",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Teams"
-                    }
-                  },
-                  "Property": "League"
-                }
-              },
-              "queryRef": "Teams.League",
-              "nativeQueryRef": "League"
-            }
-          ]
-        },
-        "Columns": {
+        "Category": {
           "projections": [
             {
               "field": {
@@ -41,15 +23,16 @@
                       "Entity": "Seasons"
                     }
                   },
-                  "Property": "Period"
+                  "Property": "Season"
                 }
               },
-              "queryRef": "Seasons.Period",
-              "nativeQueryRef": "Period"
+              "queryRef": "Seasons.Season",
+              "nativeQueryRef": "Season",
+              "active": true
             }
           ]
         },
-        "Values": {
+        "Y": {
           "projections": [
             {
               "field": {
@@ -59,15 +42,47 @@
                       "Entity": "Results"
                     }
                   },
-                  "Property": "Home Advantage"
+                  "Property": "Home Yellow Cards"
                 }
               },
-              "queryRef": "Results.Home Advantage",
-              "nativeQueryRef": "Home Advantage",
-              "displayName": "Advantage"
+              "queryRef": "Results.Home Yellow Cards",
+              "nativeQueryRef": "Home Yellow Cards",
+              "displayName": "Home"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Away Yellow Cards"
+                }
+              },
+              "queryRef": "Results.Away Yellow Cards",
+              "nativeQueryRef": "Away Yellow Cards",
+              "displayName": "Away"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Seasons"
+                  }
+                },
+                "Property": "Season"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "visualContainerObjects": {
@@ -84,7 +99,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Home advantage by league and period'"
+                  "Value": "'Yellow cards per match'"
                 }
               }
             }

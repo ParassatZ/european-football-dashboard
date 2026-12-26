@@ -19,15 +19,16 @@ LEAGUES = {
     "serie-a": ("Serie A", "Italy"),
     "ligue-1": ("Ligue 1", "France"),
 }
-# Season groups for the "before / empty stadiums / after" comparison
+# Season groups: full stadiums, season finished without fans,
+# mostly empty stadiums, fans are back
 def period(season: str) -> tuple[str, int]:
     if season < "2019/20":
-        return "2016-2019: full stadiums", 1
+        return "2016-19", 1
     if season == "2019/20":
-        return "2019/20: finished without fans", 2
+        return "2019/20", 2
     if season == "2020/21":
-        return "2020/21: mostly empty stadiums", 3
-    return "2021-2026: fans are back", 4
+        return "2020/21", 3
+    return "2021-26", 4
 
 
 # source column pairs: (home, away) -> name in the output

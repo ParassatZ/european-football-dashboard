@@ -3,9 +3,9 @@
   "name": "5ed86f420441072bc0b2",
   "position": {
     "x": 20,
-    "y": 10,
+    "y": 8,
     "z": 0,
-    "height": 76,
+    "height": 80,
     "width": 860,
     "tabOrder": 0
   },
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "European football: 10 seasons, 5 leagues",
+                    "value": "EUROPEAN FOOTBALL",
                     "textStyle": {
-                      "fontSize": "20pt",
-                      "color": "#252423",
+                      "fontSize": "22pt",
+                      "color": "#FFFFFF",
                       "fontWeight": "bold"
                     }
                   }
@@ -31,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "17,937 matches from 2016/17 to 2025/26. Use the filters to focus on a league or a season.",
+                    "value": "10 seasons, 5 leagues, 17,937 matches. Choose a league or a season.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#605E5C"
+                      "color": "#B4C2EE"
                     }
                   }
                 ]
@@ -46,6 +46,19 @@
     },
     "visualContainerObjects": {
       "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
         {
           "properties": {
             "show": {

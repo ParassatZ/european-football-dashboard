@@ -5,34 +5,15 @@
     "x": 20,
     "y": 96,
     "z": 2000,
-    "height": 290,
-    "width": 760,
+    "height": 100,
+    "width": 1240,
     "tabOrder": 2000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "cardVisual",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Seasons"
-                    }
-                  },
-                  "Property": "Season"
-                }
-              },
-              "queryRef": "Seasons.Season",
-              "nativeQueryRef": "Season",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
+        "Data": {
           "projections": [
             {
               "field": {
@@ -42,12 +23,12 @@
                       "Entity": "Results"
                     }
                   },
-                  "Property": "Home Points per Match"
+                  "Property": "Advantage Before 2019/20"
                 }
               },
-              "queryRef": "Results.Home Points per Match",
-              "nativeQueryRef": "Home Points per Match",
-              "displayName": "Home"
+              "queryRef": "Results.Advantage Before 2019/20",
+              "nativeQueryRef": "Advantage Before 2019/20",
+              "displayName": "2016-19: full stadiums"
             },
             {
               "field": {
@@ -57,70 +38,31 @@
                       "Entity": "Results"
                     }
                   },
-                  "Property": "Away Points per Match"
+                  "Property": "Advantage 2020/21"
                 }
               },
-              "queryRef": "Results.Away Points per Match",
-              "nativeQueryRef": "Away Points per Match",
-              "displayName": "Away"
+              "queryRef": "Results.Advantage 2020/21",
+              "nativeQueryRef": "Advantage 2020/21",
+              "displayName": "2020/21: mostly empty stadiums"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Advantage Since 2021/22"
+                }
+              },
+              "queryRef": "Results.Advantage Since 2021/22",
+              "nativeQueryRef": "Advantage Since 2021/22",
+              "displayName": "2021-26: fans are back"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Seasons"
-                  }
-                },
-                "Property": "Season"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
-    },
-    "objects": {
-      "labels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Points per match: home and away teams'"
-                }
-              }
-            }
-          }
-        }
-      ]
     },
     "drillFilterOtherVisuals": true
   }

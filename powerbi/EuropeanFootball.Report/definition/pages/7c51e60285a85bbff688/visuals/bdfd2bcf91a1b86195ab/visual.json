@@ -3,9 +3,9 @@
   "name": "bdfd2bcf91a1b86195ab",
   "position": {
     "x": 20,
-    "y": 10,
+    "y": 8,
     "z": 0,
-    "height": 76,
+    "height": 80,
     "width": 860,
     "tabOrder": 0
   },
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Does playing at home still matter?",
+                    "value": "DOES PLAYING AT HOME STILL MATTER?",
                     "textStyle": {
-                      "fontSize": "20pt",
-                      "color": "#252423",
+                      "fontSize": "22pt",
+                      "color": "#FFFFFF",
                       "fontWeight": "bold"
                     }
                   }
@@ -31,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "All leagues: +0.51 points per match before 2019/20, +0.16 with mostly empty stadiums, +0.37 since fans came back.",
+                    "value": "Home advantage = points per match at home minus points per match away.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#605E5C"
+                      "color": "#B4C2EE"
                     }
                   }
                 ]
@@ -46,6 +46,19 @@
     },
     "visualContainerObjects": {
       "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
         {
           "properties": {
             "show": {
