@@ -1,0 +1,7 @@
+relationship 743185e9-99c3-5ef7-bd59-a52454eb10a2
+	fromColumn: Results.Team
+	toColumn: Teams.Team
+
+relationship 9ae6bb35-ff6d-5fbf-bcd1-e2ad91d36c37
+	fromColumn: Results.Season
+	toColumn: Seasons.Season

@@ -1,0 +1,9 @@
+expression DataUrl =
+		"https://raw.githubusercontent.com/ParassatZ/european-football-dashboard/main/data/" meta [
+			IsParameterQuery = true,
+			Type = "Text",
+			IsParameterQueryRequired = true
+		]
+	lineageTag: a103d04d-c493-5d09-b9cd-1f1851800c86
+
+	annotation PBI_ResultType = Text

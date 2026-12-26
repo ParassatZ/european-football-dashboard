@@ -1,0 +1,57 @@
+table Seasons
+	lineageTag: 72637710-19c1-5347-a2ab-7486cfa31d2e
+
+	column Season
+		dataType: string
+		lineageTag: 358a645f-cf75-5918-a460-dc7df515ebe1
+		summarizeBy: none
+		sourceColumn: Season
+		sortByColumn: 'Season Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Season Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2fcfdb1a-bb9e-5318-924e-bbe628cbfe91
+		summarizeBy: none
+		sourceColumn: Season Order
+
+		annotation SummarizationSetBy = User
+
+	column Period
+		dataType: string
+		lineageTag: c7451974-fd81-564f-81eb-8f3dbd82cb6c
+		summarizeBy: none
+		sourceColumn: Period
+		sortByColumn: 'Period Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Period Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 583e5bd6-01c2-5894-ba83-b1905545d8a2
+		summarizeBy: none
+		sourceColumn: Period Order
+
+		annotation SummarizationSetBy = User
+
+	partition Seasons = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(Web.Contents(DataUrl, [RelativePath = "seasons.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Headers, {
+						{"Season", type text},
+						{"Season Order", Int64.Type},
+						{"Period", type text},
+						{"Period Order", Int64.Type}
+					}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,42 @@
+table Teams
+	lineageTag: 4df1b1a4-c911-582b-aa7f-5d7a3cf56d52
+
+	column Team
+		dataType: string
+		lineageTag: e83595e9-2a1b-567b-a981-9f6aca9468ba
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = User
+
+	column League
+		dataType: string
+		lineageTag: 8cc08e98-60eb-50b0-947b-238e41179c86
+		summarizeBy: none
+		sourceColumn: League
+
+		annotation SummarizationSetBy = User
+
+	column Country
+		dataType: string
+		lineageTag: f40a4c99-3dd6-5ace-a425-eb8a88b2ff7d
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = User
+
+	partition Teams = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(Web.Contents(DataUrl, [RelativePath = "teams.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Headers, {
+						{"Team", type text},
+						{"League", type text},
+						{"Country", type text}
+					}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

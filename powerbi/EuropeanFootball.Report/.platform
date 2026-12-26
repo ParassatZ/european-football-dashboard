@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "EuropeanFootball"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "964e4147-b31f-5afe-9d7f-b8fd4a1f9f7b"
+  }
+}

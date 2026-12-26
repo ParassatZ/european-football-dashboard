@@ -1,0 +1,341 @@
+table Results
+	lineageTag: b0f4622d-2554-55e7-9b9b-951fd27b5f73
+
+	/// Number of matches. Each match has two rows, so IDs are counted once.
+	measure Matches = DISTINCTCOUNT(Results[Match ID])
+		formatString: #,##0
+		displayFolder: Basic
+		lineageTag: 11609ace-1281-5769-9ab1-e79f2de5dc1a
+
+	/// Matches from the point of view of a team.
+	measure 'Matches Played' = COUNTROWS(Results)
+		formatString: #,##0
+		displayFolder: Basic
+		lineageTag: 95c1ec94-a8b1-58c6-9d5c-c06baa063168
+
+	/// Matches won.
+	measure Wins = CALCULATE([Matches Played], Results[Result] = "W")
+		formatString: #,##0
+		displayFolder: Basic
+		lineageTag: 2a13cf5d-e033-5903-abac-9fd679b833b6
+
+	/// Matches drawn.
+	measure Draws = CALCULATE([Matches Played], Results[Result] = "D")
+		formatString: #,##0
+		displayFolder: Basic
+		lineageTag: 1b8dccd5-bda6-5b57-9a8b-f7afe08a7c0e
+
+	/// Matches lost.
+	measure Losses = CALCULATE([Matches Played], Results[Result] = "L")
+		formatString: #,##0
+		displayFolder: Basic
+		lineageTag: 526bfe8b-1c5a-5889-895e-8e3666b60b70
+
+	/// 3 for a win, 1 for a draw. Official point deductions are not included.
+	measure 'Total Points' = SUM(Results[Points])
+		formatString: #,##0
+		displayFolder: Basic
+		lineageTag: c79eda13-700f-537a-8503-9dc1318b6ed6
+
+	/// Goals scored.
+	measure 'Goals Scored' = SUM(Results[Goals For])
+		formatString: #,##0
+		displayFolder: Basic
+		lineageTag: ce6f9a6b-e379-525f-b859-4c24cf5e5e53
+
+	/// Goals conceded.
+	measure 'Goals Conceded' = SUM(Results[Goals Against])
+		formatString: #,##0
+		displayFolder: Basic
+		lineageTag: 0d4e81bd-ab0a-557d-bba5-5f5d712bb372
+
+	/// Goals scored minus goals conceded.
+	measure 'Goal Difference' = [Goals Scored] - [Goals Conceded]
+		formatString: +0;-0;0
+		displayFolder: Basic
+		lineageTag: e055f701-eb42-5008-b608-9fae83026c4b
+
+	/// Goals of both teams per match. Use for leagues, not for one team.
+	measure 'Goals per Match' = DIVIDE([Goals Scored], [Matches])
+		formatString: 0.00
+		displayFolder: Basic
+		lineageTag: 62ce2b74-3543-5dd7-ac42-7863964a3c3c
+
+	/// Average points per team per match.
+	measure 'Points per Match' = DIVIDE([Total Points], [Matches Played])
+		formatString: 0.00
+		displayFolder: Home advantage
+		lineageTag: ce23631a-1d95-5cb2-ab83-878292537483
+
+	/// Average points of home teams.
+	measure 'Home Points per Match' = CALCULATE([Points per Match], Results[Venue] = "Home")
+		formatString: 0.00
+		displayFolder: Home advantage
+		lineageTag: c151d0a5-4e21-5e4c-9cba-7c44ef3ea5dd
+
+	/// Average points of away teams.
+	measure 'Away Points per Match' = CALCULATE([Points per Match], Results[Venue] = "Away")
+		formatString: 0.00
+		displayFolder: Home advantage
+		lineageTag: 1bfdd1b6-46fb-5013-a315-429392d07c3f
+
+	/// How many more points per match teams take at home.
+	measure 'Home Advantage' = [Home Points per Match] - [Away Points per Match]
+		formatString: 0.00
+		displayFolder: Home advantage
+		lineageTag: 0f19fe7e-dbdb-536f-aef2-a21b93b59d67
+
+	/// Share of matches won by the home team.
+	measure 'Home Win %' = CALCULATE(DIVIDE([Wins], [Matches Played]), Results[Venue] = "Home")
+		formatString: 0.0%
+		displayFolder: Home advantage
+		lineageTag: 56dc103b-91d7-5634-8d4a-1a72f1235afa
+
+	/// Change in home advantage against the previous season.
+	measure 'Home Advantage Change' =
+			VAR CurrentSeason = SELECTEDVALUE(Seasons[Season Order])
+			VAR PreviousAdvantage =
+			    CALCULATE(
+			        [Home Advantage],
+			        REMOVEFILTERS(Seasons),
+			        Seasons[Season Order] = CurrentSeason - 1
+			    )
+			RETURN
+			    IF(NOT ISBLANK(PreviousAdvantage), [Home Advantage] - PreviousAdvantage)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Home advantage
+		lineageTag: 1526bcd7-0366-5701-bc77-e589d3ba2259
+
+	/// Fouls per match by home teams.
+	measure 'Home Fouls' = CALCULATE(AVERAGE(Results[Fouls]), Results[Venue] = "Home")
+		formatString: 0.00
+		displayFolder: Referee
+		lineageTag: 7c3e4e77-1906-5ef1-8fac-8f94b8482f58
+
+	/// Fouls per match by away teams.
+	measure 'Away Fouls' = CALCULATE(AVERAGE(Results[Fouls]), Results[Venue] = "Away")
+		formatString: 0.00
+		displayFolder: Referee
+		lineageTag: 3098564f-c3f8-5ade-bdad-241cd5846fab
+
+	/// Yellow cards per match for home teams.
+	measure 'Home Yellow Cards' = CALCULATE(AVERAGE(Results[Yellow Cards]), Results[Venue] = "Home")
+		formatString: 0.00
+		displayFolder: Referee
+		lineageTag: 0c51e52c-aae4-5fd7-8029-8644438cedcb
+
+	/// Yellow cards per match for away teams.
+	measure 'Away Yellow Cards' = CALCULATE(AVERAGE(Results[Yellow Cards]), Results[Venue] = "Away")
+		formatString: 0.00
+		displayFolder: Referee
+		lineageTag: db511e25-4848-590f-abe3-2fa2a37f6290
+
+	/// Goals per shot. Matches without shot data are left out.
+	measure 'Shot Conversion' =
+			VAR MatchesWithShots = FILTER(Results, NOT ISBLANK(Results[Shots]))
+			RETURN
+			    DIVIDE(
+			        SUMX(MatchesWithShots, Results[Goals For]),
+			        SUMX(MatchesWithShots, Results[Shots])
+			    )
+		formatString: 0.0%
+		displayFolder: Teams
+		lineageTag: 0007d283-f4b3-5276-b239-4645cf390be3
+
+	/// Helper for League Position: points, then goal difference, then goals.
+	measure 'Ranking Score' = [Total Points] * 1000000 + ([Goal Difference] + 500) * 1000 + [Goals Scored]
+		formatString: 0
+		isHidden
+		displayFolder: Teams
+		lineageTag: ccdae6f2-92fe-58d0-a594-9dc647edb035
+
+	/// Place in the table. Choose one league and one season.
+	measure 'League Position' =
+			IF(
+			    ISINSCOPE(Teams[Team]) && [Matches Played] > 0,
+			    RANKX(ALLSELECTED(Teams[Team]), [Ranking Score], , DESC, Dense)
+			)
+		formatString: 0
+		displayFolder: Teams
+		lineageTag: b7a8f738-7b12-5e18-a5df-0b71fd3db8b3
+
+	column 'Match ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7a314070-c3ce-5301-9b35-a007b6a68276
+		summarizeBy: none
+		sourceColumn: Match ID
+
+		annotation SummarizationSetBy = User
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: e50bfe49-7581-5634-b448-a583c1fe4dc0
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	column Season
+		dataType: string
+		isHidden
+		lineageTag: 3dd16c33-01d8-5f5e-a72f-91e267aa7581
+		summarizeBy: none
+		sourceColumn: Season
+
+		annotation SummarizationSetBy = User
+
+	column Team
+		dataType: string
+		isHidden
+		lineageTag: fcedd8e8-9abe-528c-b84d-9dd2d3a7ebbe
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = User
+
+	column Opponent
+		dataType: string
+		lineageTag: 1f566c5d-4905-56ee-b956-b7119536fe76
+		summarizeBy: none
+		sourceColumn: Opponent
+
+		annotation SummarizationSetBy = User
+
+	column Venue
+		dataType: string
+		lineageTag: 09005eb3-d89b-5ed0-b33f-e3fa65abdcc4
+		summarizeBy: none
+		sourceColumn: Venue
+
+		annotation SummarizationSetBy = User
+
+	column Result
+		dataType: string
+		lineageTag: 66449dae-e734-561b-ac97-dbabf9d2dc7e
+		summarizeBy: none
+		sourceColumn: Result
+
+		annotation SummarizationSetBy = User
+
+	column Points
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f0c0143a-c835-53f3-acf7-105bb77cf5b4
+		summarizeBy: none
+		sourceColumn: Points
+
+		annotation SummarizationSetBy = User
+
+	column 'Goals For'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6a128628-bcee-53e2-8b2f-f7a416c3f9c3
+		summarizeBy: none
+		sourceColumn: Goals For
+
+		annotation SummarizationSetBy = User
+
+	column 'Goals Against'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0d120196-99f8-58dc-a5ae-3ccfaf598535
+		summarizeBy: none
+		sourceColumn: Goals Against
+
+		annotation SummarizationSetBy = User
+
+	column Shots
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 68296696-2b5e-53c7-acf1-6d87e3e64345
+		summarizeBy: none
+		sourceColumn: Shots
+
+		annotation SummarizationSetBy = User
+
+	column 'Shots on Target'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4c67be2e-9a84-5a2d-8631-bf6af0c159fb
+		summarizeBy: none
+		sourceColumn: Shots on Target
+
+		annotation SummarizationSetBy = User
+
+	column Corners
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f2e63475-8414-5891-824f-b10353efc7ac
+		summarizeBy: none
+		sourceColumn: Corners
+
+		annotation SummarizationSetBy = User
+
+	column Fouls
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b6684438-3425-5a11-a1df-b3d6d0ec7371
+		summarizeBy: none
+		sourceColumn: Fouls
+
+		annotation SummarizationSetBy = User
+
+	column 'Yellow Cards'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0ca5571e-53ec-52de-ace0-c783a65f4843
+		summarizeBy: none
+		sourceColumn: Yellow Cards
+
+		annotation SummarizationSetBy = User
+
+	column 'Red Cards'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9d4f34a1-73a3-5150-aae0-d7f74534e752
+		summarizeBy: none
+		sourceColumn: Red Cards
+
+		annotation SummarizationSetBy = User
+
+	partition Results = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(Web.Contents(DataUrl, [RelativePath = "results.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					BlanksToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"Shots", "Shots on Target", "Corners", "Fouls", "Yellow Cards", "Red Cards"}),
+					Typed = Table.TransformColumnTypes(BlanksToNull, {
+						{"Match ID", Int64.Type},
+						{"Date", type date},
+						{"Season", type text},
+						{"Team", type text},
+						{"Opponent", type text},
+						{"Venue", type text},
+						{"Result", type text},
+						{"Points", Int64.Type},
+						{"Goals For", Int64.Type},
+						{"Goals Against", Int64.Type},
+						{"Shots", Int64.Type},
+						{"Shots on Target", Int64.Type},
+						{"Corners", Int64.Type},
+						{"Fouls", Int64.Type},
+						{"Yellow Cards", Int64.Type},
+						{"Red Cards", Int64.Type}
+					}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table
